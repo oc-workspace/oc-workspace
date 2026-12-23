@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="168" viewBox="0 0 960 168" role="img" aria-labelledby="title desc">
   <title id="title">oc-workspace — Compact GitHub Overview</title>
-  <desc id="desc">1,244 contributions in the past year across 16 original repositories. Top languages: TypeScript 74.5%, Python 12.1%, JavaScript 7.3%, CSS 3.5%, HTML 0.9%, Other 1.6%.</desc>
+  <desc id="desc">1,246 contributions in the past year across 8 original repositories. Top languages: TypeScript 56.6%, Python 36.2%, JavaScript 2.9%, CSS 1.6%, Swift 1.3%, Other 1.3%.</desc>
   <style>
     .t-title { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c96f53; }
     .t-sub   { font: 500 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #7d7570; }
@@ -15,7 +15,7 @@
 
   <g transform="translate(28, 36)">
     <text class="t-title" x="0" y="0">oc-workspace</text>
-    <text class="t-sub" x="152" y="0">1,244 contributions (past year)  ·  16 repos  ·  29 PRs</text>
+    <text class="t-sub" x="152" y="0">1,246 contributions (past year)  ·  8 repos  ·  29 PRs</text>
 
     <g transform="translate(652, -13)">
       <rect x="0" y="0" width="14" height="14" rx="3.5" fill="#216e39" opacity="0.92"><title>2026-12-10 · 57</title></rect>
@@ -31,7 +31,7 @@
       <rect x="180" y="0" width="14" height="14" rx="3.5" fill="#40c463" opacity="0.92"><title>2026-12-20 · 4</title></rect>
       <rect x="198" y="0" width="14" height="14" rx="3.5" fill="#216e39" opacity="0.92"><title>2026-12-21 · 80</title></rect>
       <rect x="216" y="0" width="14" height="14" rx="3.5" fill="#216e39" opacity="0.92"><title>2026-12-22 · 55</title></rect>
-      <rect x="234" y="0" width="14" height="14" rx="3.5" fill="#216e39" opacity="0.92"><title>2026-12-23 · 30</title></rect>
+      <rect x="234" y="0" width="14" height="14" rx="3.5" fill="#216e39" opacity="0.92"><title>2026-12-23 · 32</title></rect>
     </g>
   </g>
 
@@ -45,38 +45,38 @@
       <rect x="0" y="12" width="904" height="10" rx="5" />
     </clipPath>
     <g clip-path="url(#barClip)">
-      <rect x="0.0" y="12" width="673.9" height="10" fill="#3178c6" />
-      <rect x="673.9" y="12" width="109.3" height="10" fill="#3572A5" />
-      <rect x="783.2" y="12" width="66.2" height="10" fill="#f1e05a" />
-      <rect x="849.4" y="12" width="32.0" height="10" fill="#663399" />
-      <rect x="881.4" y="12" width="8.4" height="10" fill="#e34c26" />
-      <rect x="889.8" y="12" width="14.2" height="10" fill="#c7bfb8" />
+      <rect x="0.0" y="12" width="511.3" height="10" fill="#3178c6" />
+      <rect x="511.3" y="12" width="327.6" height="10" fill="#3572A5" />
+      <rect x="838.9" y="12" width="26.3" height="10" fill="#f1e05a" />
+      <rect x="865.2" y="12" width="14.8" height="10" fill="#663399" />
+      <rect x="880.0" y="12" width="12.2" height="10" fill="#F05138" />
+      <rect x="892.2" y="12" width="11.8" height="10" fill="#c7bfb8" />
     </g>
 
     <g transform="translate(0, 44)">
       <circle cx="5" cy="-4" r="4.5" fill="#3178c6" />
       <text class="t-label" x="16" y="0">TypeScript</text>
-      <text class="t-val" x="98" y="0">74.5%</text>
+      <text class="t-val" x="98" y="0">56.6%</text>
 
       <circle cx="155" cy="-4" r="4.5" fill="#3572A5" />
       <text class="t-label" x="166" y="0">Python</text>
-      <text class="t-val" x="218" y="0">12.1%</text>
+      <text class="t-val" x="218" y="0">36.2%</text>
 
       <circle cx="305" cy="-4" r="4.5" fill="#f1e05a" />
       <text class="t-label" x="316" y="0">JavaScript</text>
-      <text class="t-val" x="398" y="0">7.3%</text>
+      <text class="t-val" x="398" y="0">2.9%</text>
 
       <circle cx="455" cy="-4" r="4.5" fill="#663399" />
       <text class="t-label" x="466" y="0">CSS</text>
-      <text class="t-val" x="502" y="0">3.5%</text>
+      <text class="t-val" x="502" y="0">1.6%</text>
 
-      <circle cx="605" cy="-4" r="4.5" fill="#e34c26" />
-      <text class="t-label" x="616" y="0">HTML</text>
-      <text class="t-val" x="654" y="0">0.9%</text>
+      <circle cx="605" cy="-4" r="4.5" fill="#F05138" />
+      <text class="t-label" x="616" y="0">Swift</text>
+      <text class="t-val" x="661" y="0">1.3%</text>
 
       <circle cx="755" cy="-4" r="4.5" fill="#c7bfb8" />
       <text class="t-label" x="766" y="0">Other</text>
-      <text class="t-val" x="811" y="0">1.6%</text>
+      <text class="t-val" x="811" y="0">1.3%</text>
     </g>
   </g>
 </svg>
