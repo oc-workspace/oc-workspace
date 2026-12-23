@@ -1,0 +1,61 @@
+name: Refresh profile metrics
+
+on:
+  schedule:
+    - cron: "37 2 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/generate-metrics.yml"
+      - "scripts/**"
+      - "assets/heatmap/**"
+
+concurrency:
+  group: profile-metrics
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate compact overview card
+        run: node scripts/generate-metrics-card.mjs
+        env:
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USERNAME: ${{ github.repository_owner }}
+
+      - name: Generate the contribution calendar and clickable index
+        run: node scripts/generate-contribution-index.mjs
+        env:
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          PROFILE_USERNAME: ${{ github.repository_owner }}
+          CONTRIBUTION_WEEKS: 8
+
+      - name: Publish profile updates
+        run: |
+          if git diff --quiet -- README.md README.en.md README.ja.md github-metrics.svg github-metrics-calendar.svg; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md README.en.md README.ja.md github-metrics.svg github-metrics-calendar.svg
+          git commit -m "chore: refresh profile metrics metadata"
+          git push
