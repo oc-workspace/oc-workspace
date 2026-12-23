@@ -1,21 +1,31 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 const username = process.env.PROFILE_USERNAME || "oc-workspace";
-const token = process.env.METRICS_TOKEN || process.env.GITHUB_TOKEN;
+const primaryToken = process.env.METRICS_TOKEN || "";
+const fallbackToken = process.env.GITHUB_TOKEN || "";
 const weeksToShow = Number(process.env.CONTRIBUTION_WEEKS || 8);
 const calendarWeeks = 53;
 const apiRoot = "https://api.github.com";
 
-const headers = {
-  Accept: "application/vnd.github+json",
-  "User-Agent": "oc-workspace-contribution-metrics",
-  "X-GitHub-Api-Version": "2022-11-28",
-};
+let activeToken = primaryToken || fallbackToken;
 
-if (token) headers.Authorization = `Bearer ${token}`;
+function buildHeaders() {
+  const headers = {
+    Accept: "application/vnd.github+json",
+    "User-Agent": "oc-workspace-contribution-metrics",
+    "X-GitHub-Api-Version": "2022-11-28",
+  };
+  if (activeToken) headers.Authorization = `Bearer ${activeToken}`;
+  return headers;
+}
 
 async function github(path, { allowMissing = false } = {}) {
-  const response = await fetch(apiRoot + path, { headers });
+  let response = await fetch(apiRoot + path, { headers: buildHeaders() });
+  if (response.status === 401 && activeToken && activeToken === primaryToken && fallbackToken && fallbackToken !== primaryToken) {
+    console.warn("METRICS_TOKEN returned 401; falling back to GITHUB_TOKEN.");
+    activeToken = fallbackToken;
+    response = await fetch(apiRoot + path, { headers: buildHeaders() });
+  }
   if (allowMissing && [404, 409].includes(response.status)) return null;
   if (!response.ok) {
     throw new Error(`GitHub API request failed (${response.status})`);
@@ -140,7 +150,7 @@ const publicRepositories = await paged(
 );
 
 let accessibleRepositories = [];
-if (token) {
+if (activeToken) {
   let viewer = null;
   try {
     viewer = await github("/user", { allowMissing: true });
